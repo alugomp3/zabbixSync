@@ -1,6 +1,6 @@
 # .gitignore
 # Virtual environment
-venv/
+venvZabbix/
 .env/
 .envrc
 
