@@ -7,7 +7,7 @@ def main():
     conn = ZabbixConnection("https://cayenne.cpd.ufsm.br/zabbix")
 
     # cria o client da API (alto nível)
-    api = ZabbixAPI(conn, "Atendente", "zabbix")
+    api = ZabbixAPI(conn, "01321719027", "54CmlOhmSRB!")
 
     # login (gera e armazena o token na conexão)
     api.login()
@@ -21,9 +21,15 @@ def main():
         print(
             f"EventID={event.get('eventid')} | "
             f"Clock={event.get('clock')} | "
-            f"Value={event.get('value')}"
+            f"Value={event.get('value')} |"
+            f"Acknowledged={event.get('acknowledged')} | "
+            f"Severity={event.get('severity')} | "
         )
-
+    
+    for e in events:
+        eventid = e["eventid"]
+        detail = api.get_event_detail(eventid)
+        print(f"Detalhes do Evento {eventid}: {detail}")
 
 if __name__ == "__main__":
     main()
