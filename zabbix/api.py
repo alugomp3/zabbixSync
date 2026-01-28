@@ -33,3 +33,22 @@ class ZabbixAPI:
             params["value"] = value
         
         return self.conn.call("event.get", params)
+
+    def get_event_detail(self, eventid):
+        params = {
+            "output": "extend",
+            "eventids": eventid,
+            "selectHosts": [
+                "hostid",
+                "name"
+            ],
+            "selectRelatedObject": [
+                "triggerid",
+                "description",
+                "priority",
+                "expression"
+            ]
+        }
+
+        events = self.conn.call("event.get", params)
+        return events[0] if events else None
