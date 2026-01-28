@@ -1,0 +1,9 @@
+feat	nova funcionalidade
+fix	correção de bug
+chore	manutenção / infra
+docs	documentação
+refactor	refatoração sem mudar comportamento
+test	testes
+ci	pipeline, GitHub Actions, GitLab CI
+build	build system, dependências
+

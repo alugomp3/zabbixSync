@@ -1,0 +1,19 @@
+# .gitignore
+# Virtual environment
+venvZabbix/
+.env/
+.envrc
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyo
+
+# IDE
+.vscode/
+
+# Logs
+*.log
+
+# OS
+.DS_Store
