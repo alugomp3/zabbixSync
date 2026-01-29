@@ -1,20 +1,25 @@
 from zabbix.connection import ZabbixConnection
 from zabbix.api import ZabbixAPI
-
+import configparser
 
 def main():
+    config = configparser.ConfigParser()
+    config.read("credentials.ini")
+    user = config["zabbix"]["user"]
+    password = config["zabbix"]["password"]
+    
     # cria a conexão (baixo nível)
     conn = ZabbixConnection("https://cayenne.cpd.ufsm.br/zabbix")
 
     # cria o client da API (alto nível)
-    api = ZabbixAPI(conn, "01321719027", "54CmlOhmSRB!")
+    api = ZabbixAPI(conn, user, password)
 
     # login (gera e armazena o token na conexão)
     api.login()
     print("Login realizado com sucesso")
 
     # busca eventos PROBLEM (value=1)
-    events = api.get_events(value=1, limit=10)
+    events = api.get_events(value=1, limit=20)
 
     print(f"Eventos encontrados: {len(events)}")
     for event in events:
