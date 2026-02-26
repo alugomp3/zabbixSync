@@ -1,0 +1,5 @@
+# Sincronização do banco 1x por dia às 02:00
+0 2 * * * root python /app/sync_db.py >> /var/log/cron.log 2>&1
+
+# Monitoramento a cada 10 minutos
+*/10 * * * * root python /app/monitor_events.py >> /var/log/cron.log 2>&1
