@@ -1,0 +1,34 @@
+services:
+  db:
+    image: postgres:16
+    container_name: zabbix-host-db
+    restart: always
+    environment:
+      POSTGRES_DB: zabbix
+      POSTGRES_USER: zabbix
+      POSTGRES_PASSWORD: zabbix
+    ports:
+      - "5432:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+      - ./init:/docker-entrypoint-initdb.d
+
+  worker:
+    build: .
+    container_name: zabbix-sync-worker
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      TZ: America/Sao_Paulo
+      ZABBIX_URL: ${ZABBIX_URL}
+      ZABBIX_USER: ${ZABBIX_USER}
+      ZABBIX_PASS: ${ZABBIX_PASS}
+      DB_HOST: db
+      DB_NAME: zabbix
+      DB_USER: zabbix
+      DB_PASS: zabbix
+    restart: on-failure
+
+volumes:
+  db_data:
