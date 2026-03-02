@@ -11,7 +11,7 @@ def main():
     load_dotenv("docker/.env")
     
     # cria a conexão (baixo nível)
-    conn = ZabbixConnection(os.getenv("ZABBIX_URL"))
+    conn = ZabbixConnection(os.getenv("ZABBIX_PRIMARY_URL"))
 
     # cria a conexão com o banco de dados
     dbconn = DBConnection(
@@ -23,7 +23,7 @@ def main():
     )
     
     # cria o client da API (alto nível)
-    api = ZabbixAPI(conn, os.getenv("ZABBIX_USER"), os.getenv("ZABBIX_PASS"))
+    api = ZabbixAPI(conn, os.getenv("ZABBIX_PRIMARY_USER"), os.getenv("ZABBIX_PRIMARY_PASS"))
     
 
     # login (gera e armazena o token na conexão)

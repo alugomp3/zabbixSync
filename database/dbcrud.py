@@ -26,3 +26,13 @@ class HostRepository:
             cur.executemany(query, values)
 
         self.conn.commit()
+        
+        
+    def update_last_sent_value(self, hostname, value):
+        query = """
+            UPDATE hosts
+            SET last_sent_value = %s,
+            updated_at = NOW()
+            WHERE host = %s
+        """
+        self.db.execute(query, (value, hostname))
